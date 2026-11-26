@@ -351,12 +351,11 @@ const SCHEMA = [
                 "arrêteriez votre politique"]
     },
     {
-      // CONDITIONNELLE — seulement en cas de réduction ou d'arrêt
+            // CONDITIONNELLE — dès qu'une réponse est donnée à la question précédente
       id: "Pouvez_vous_preciser_",
       label: "Pouvez-vous préciser ?",
-      type: "textarea",
-      showIf: { champ: "Si_demain_tous_les_services_s_arretaient_vous_",
-                parmi: ["réduiriez vos investissements", "arrêteriez votre politique"] }
+      type: "textarea", required: true,
+      showIf: { champ: "Si_demain_tous_les_services_s_arretaient_vous_", rempli: true }
     },
     {
       // CONDITIONNELLE — sans politique covoiturage, pas de dispositif à arrêter
